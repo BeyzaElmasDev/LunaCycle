@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LunaCycle.DetailsPage"
+             Title="Günlük Detaylar"
+             BackgroundColor="#FFF5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="20">
+            <Label Text="Bugün Nasıl Hissediyorsun?" FontSize="22" FontAttributes="Bold" TextColor="#D81B60" HorizontalOptions="Center"/>
+
+            <Frame CornerRadius="15" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ruh Hali" FontAttributes="Bold" />
+                    <Picker x:Name="moodPicker">
+                        <Picker.Items>
+                            <x:String>Mutlu 😊</x:String>
+                            <x:String>Hassas 🥺</x:String>
+                            <x:String>Sinirli 😠</x:String>
+                            <x:String>Yorgun 😴</x:String>
+                        </Picker.Items>
+                    </Picker>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="15" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Semptomlar" FontAttributes="Bold" />
+                    <HorizontalStackLayout Spacing="10">
+                        <CheckBox x:Name="crampCheck" Color="#D81B60" />
+                        <Label Text="Kramp/Ağrı" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <HorizontalStackLayout Spacing="10">
+                        <CheckBox x:Name="headacheCheck" Color="#D81B60" />
+                        <Label Text="Baş Ağrısı" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Frame>
+
+            <Frame CornerRadius="15" BorderColor="Transparent">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Ek Notlar" FontAttributes="Bold" />
+                    <Editor x:Name="notesEditor" Placeholder="Notlarınızı buraya yazın..." HeightRequest="100" />
+                </VerticalStackLayout>
+            </Frame>
+
+            <Button Text="Detayları Kaydet" 
+                    Clicked="OnSaveDetailsClicked"
+                    BackgroundColor="#D81B60" 
+                    TextColor="White" 
+                    CornerRadius="10" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

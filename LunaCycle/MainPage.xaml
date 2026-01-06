@@ -1,0 +1,76 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LunaCycle.MainPage"
+             BackgroundColor="#FFF5F5">
+
+    <ScrollView>
+        <VerticalStackLayout Spacing="25" Padding="30" VerticalOptions="Center">
+
+            <Label Text="LunaCycle" 
+                   FontSize="32" 
+                   FontAttributes="Bold" 
+                   TextColor="#D81B60" 
+                   HorizontalOptions="Center" />
+
+            <Label Text="Döngünü takip et, hazırlıklı ol." 
+                   TextColor="#888" 
+                   HorizontalOptions="Center" 
+                   Margin="0,-15,0,0"/>
+
+            <Frame CornerRadius="20" HasShadow="True" BorderColor="Transparent" Padding="20">
+                <VerticalStackLayout Spacing="15">
+
+                    <Label Text="Son Regl Başlangıcı" FontAttributes="Bold" TextColor="#444" />
+                    <DatePicker x:Name="lastDatePicker" 
+                                Format="dd/MM/yyyy" 
+                                TextColor="#D81B60" />
+
+                    <Label Text="Döngü Süresi (Gün)" FontAttributes="Bold" TextColor="#444" />
+                    <Entry x:Name="cycleEntry" 
+                           Text="28" 
+                           Keyboard="Numeric" 
+                           TextColor="#D81B60" />
+
+                    <Button Text="Hesapla ve Kaydet" 
+                            Clicked="OnCalculateClicked" 
+                            BackgroundColor="#D81B60" 
+                            TextColor="White" 
+                            CornerRadius="10" 
+                            HeightRequest="50"
+                            Margin="0,10,0,0"/>
+                </VerticalStackLayout>
+            </Frame>
+
+            <VerticalStackLayout x:Name="resultLayout" IsVisible="False" Spacing="20">
+
+                <Frame BackgroundColor="#FFE4E1" CornerRadius="15" BorderColor="Transparent">
+                    <VerticalStackLayout HorizontalOptions="Center">
+                        <Label Text="Beklenen Sonraki Tarih" HorizontalOptions="Center" TextColor="#666"/>
+                        <Label x:Name="nextDateLabel" FontSize="20" FontAttributes="Bold" TextColor="#D81B60" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Frame>
+
+                <Grid WidthRequest="150" HeightRequest="150" HorizontalOptions="Center">
+                    <Ellipse Stroke="#D81B60" StrokeThickness="4" Fill="White"/>
+                    <VerticalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+                        <Label x:Name="daysLeftLabel" FontSize="40" FontAttributes="Bold" TextColor="#D81B60" HorizontalOptions="Center"/>
+                        <Label Text="GÜN KALDI" FontSize="10" TextColor="#D81B60" HorizontalOptions="Center"/>
+                    </VerticalStackLayout>
+                </Grid>
+
+                <Button Text="Günlük Detay Ekle" 
+                        Clicked="OnGoToDetailsClicked" 
+                        BackgroundColor="Transparent" 
+                        TextColor="#D81B60" 
+                        BorderColor="#D81B60" 
+                        BorderWidth="1"
+                        CornerRadius="10"
+                        HeightRequest="50"
+                        Margin="0,10,0,0" />
+
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
